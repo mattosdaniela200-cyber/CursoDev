@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CursoDev - Programação para Iniciantes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0b1120;
+color:white;
+line-height:1.7;
+font-size: 15px; /* Reduz tamanho base */
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:#111827;
+padding:12px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#3b82f6;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:22px;
+font-size:15px;
+transition:0.2s;
+}
+
+nav a:hover{
+color:#3b82f6;
+}
+
+.hero{
+padding:120px 5% 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:35px;
+flex-wrap:wrap;
+}
+
+.hero-text{
+flex:1;
+min-width:300px;
+}
+
+.hero-text h1{
+font-size:42px; /* Menor que antes */
+line-height:1.2;
+margin-bottom:18px;
+}
+
+.hero-text span{
+color:#3b82f6;
+}
+
+.hero-text p{
+color:#cbd5e1;
+margin-bottom:25px;
+font-size:16px;
+}
+
+.btn{
+background:#2563eb;
+padding:12px 24px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:600;
+font-size:15px;
+display:inline-block;
+transition:0.2s;
+}
+
+.btn:hover{
+background:#1d4ed8;
+transform:scale(1.02);
+}
+
+.hero-image{
+flex:1;
+min-width:300px;
+}
+
+.hero-image img{
+width:100%;
+border-radius:16px;
+}
+
+.section{
+padding:60px 5%;
+}
+
+.title{
+font-size:30px;
+margin-bottom:35px;
+color:#e2e8f0;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.card{
+background:#111827;
+padding:22px;
+border-radius:12px;
+transition:0.2s;
+}
+
+.card:hover{
+transform:translateY(-4px);
+background:#1e293b;
+}
+
+/* Área de leitura - MENOS ZOOM, MAIS ESPAÇO */
+.area-leitura {
+max-width:1100px;
+width:92%;
+margin:0 auto;
+background:#111827;
+padding:35px 45px; /* Menos preenchimento interno */
+border-radius:16px;
+border-left:5px solid #3b82f6;
+box-shadow: 0 4px 16px rgba(59, 130, 246, 0.12);
+}
+
+.area-leitura h3 {
+color:#93c5fd;
+font-size:22px;
+margin-bottom:20px;
+text-align:center;
+}
+
+.area-leitura h4 {
+color:#bfdbfe;
+font-size:18px;
+margin:25px 0 12px;
+padding-bottom:6px;
+border-bottom:1px solid #1e293b;
+}
+
+.area-leitura p {
+color:#e2e8f0;
+margin-bottom:16px;
+font-size:15px;
+text-align:justify;
+}
+
+.area-leitura ul, .area-leitura ol {
+margin:18px 0 18px 28px;
+color:#f1f5f9;
+font-size:15px;
+}
+
+.area-leitura li {
+margin-bottom:10px;
+}
+
+.area-leitura code {
+background:#1e293b;
+padding:4px 8px;
+border-radius:4px;
+color:#93c5fd;
+font-family:monospace;
+font-size:14px;
+}
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:22px;
+}
+
+.video-card{
+background:#111827;
+padding:14px;
+border-radius:12px;
+}
+
+.video-card iframe{
+width:100%;
+height:200px;
+border:none;
+border-radius:8px;
+}
+
+.video-card h3{
+margin-top:10px;
+font-size:17px;
+}
+
+footer{
+background:#111827;
+padding:25px;
+text-align:center;
+color:#94a3b8;
+font-size:14px;
+}
+
+/* Ajuste para paisagem - mais aberto */
+@media screen and (orientation: landscape) and (min-width: 1024px) {
+    .area-leitura {
+        padding: 40px 60px;
+        max-width: 1200px;
+    }
+    .area-leitura p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+}
+
+@media(max-width:768px){
+.hero-text h1{
+font-size:32px;
+}
+header{
+flex-direction:column;
+gap:8px;
+}
+nav a{
+margin:0 10px;
+font-size:14px;
+}
+.area-leitura{
+padding:25px 20px;
+}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CursoDev</div>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#curso-iniciante">Curso Completo</a>
+<a href="#modulos">Módulos</a>
+<a href="#videos">Vídeos</a>
+<a href="#beneficios">Benefícios</a>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<div class="hero-text">
+<h1>Aprenda <span>Programação</span> do Zero ao Primeiro Projeto</h1>
+<p>Curso completo feito especialmente para quem nunca escreveu uma linha de código. Explicações simples, exemplos práticos e conteúdo organizado para você evoluir sem complicações.</p>
+<a href="#curso-iniciante" class="btn">Começar a Ler Agora</a>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1200" alt="Programação">
+</div>
+</section>
+
+<!-- 📖 CURSO DE PROGRAMAÇÃO - TEXTO GRANDE, MENOS ZOOM -->
+<section class="section" id="curso-iniciante">
+<h2 class="title">📚 Curso de Programação para Iniciantes</h2>
+
+<div class="area-leitura">
+<h3>Bem-vindo ao mundo da tecnologia!</h3>
+
+<p>Muitas pessoas acham que programação é algo difícil, complicado ou só para quem tem domínio de matemática avançada, mas isso não é verdade. Na realidade, programação nada mais é do que a capacidade de se comunicar com o computador. Você ensina a máquina a executar tarefas, resolver problemas e criar soluções que facilitam o dia a dia de milhões de pessoas. Tudo o que você vê na internet, aplicativos de celular, jogos e sistemas usados por empresas são construídos por meio de linhas de código.</p>
+
+<p>Neste curso completo, vamos passar por todos os conceitos de forma leve, sem usar termos técnicos sem explicação. O objetivo é que você entenda o que está fazendo, não apenas decore comandos. Vamos começar pela base, pois sem entender como a lógica funciona, fica difícil aprender qualquer linguagem depois. Mesmo que você queira trabalhar com Python, HTML, CSS, JavaScript ou qualquer outra ferramenta, a lógica de programação será sempre a mesma.</p>
+
+<h4>🔹 O que realmente é programação?</h4>
+<p>Imagine que você quer ensinar uma pessoa a fazer um bolo. Você precisa explicar cada passo na ordem certa: primeiro pegar os ingredientes, depois misturar, colocar no forno, esperar o tempo certo e só depois retirar. Se você pular uma etapa ou explicar de forma confusa, o resultado não vai dar certo. Com o computador é exatamente igual, só que ele é ainda mais exigente: ele segue exatamente o que você escreve, sem interpretar nada por conta própria. Se houver um erro pequeno, ele simplesmente não vai executar o que você quer.</p>
+
+<p>Por isso, o primeiro aprendizado é organizar o raciocínio. Você vai aprender a dividir um problema grande em partes pequenas e resolver cada uma delas passo a passo. Essa habilidade serve não só para criar sistemas, mas também para tomar decisões e resolver situações do dia a dia com mais clareza.</p>
+
+<h4>🔹 Por onde começar e quais ferramentas usar?</h4>
+<p>Para começar a estudar, você não precisa de um computador superpotente ou de gastar dinheiro com programas caros. Tudo o que vamos usar é gratuito e funciona em qualquer máquina comum. Vamos usar editores de texto simples e linguagens que são fáceis de ler e escrever, como o Python, que é considerado a linguagem mais acessível para iniciantes do mundo todo.</p>
+
+<p>Depois que você dominar a lógica e o funcionamento básico, vamos avançar para o desenvolvimento de sites. Usaremos o HTML para estruturar o conteúdo, o CSS para deixar tudo com uma aparência bonita e organizada, e depois daremos os primeiros passos para deixar essas páginas interativas. Cada etapa vai ter exemplos práticos, exercícios e explicações para você testar na hora.</p>
+
+<h4>🔹 O que você vai aprender ao longo do curso:</h4>
+<ul>
+<li>✅ Conceitos fundamentais: o que é variável, dado, função, condição e repetição;</li>
+<li>✅ Como funciona a lógica de programação e como aplicar na prática;</li>
+<li>✅ Primeiros códigos em Python, com exemplos fáceis de entender;</li>
+<li>✅ Estruturação de páginas completas usando HTML;</li>
+<li>✅ Personalização visual com CSS, cores, espaçamentos e posicionamento;</li>
+<li>✅ Boas práticas para escrever códigos organizados e fáceis de manter;</li>
+<li>✅ Desenvolvimento de um projeto completo para colocar todo o conhecimento em prática.</li>
+</ul>
+
+<h4>🔹 Dicas essenciais para aprender de verdade</h4>
+<p>A maior dica que podemos dar é: não tenha medo de errar. Todo programador, desde o mais experiente até quem está começando, comete erros. O erro faz parte do aprendizado — ele mostra onde você precisa prestar mais atenção. Outra regra de ouro é praticar. Ler e entender o conteúdo é importante, mas só se aprende a programar escrevendo código. Faça os exercícios, teste alterações nos exemplos, crie suas próprias versões e não pule nenhuma parte do conteúdo.</p>
+
+<p>Com dedicação e seguindo o passo a passo, em pouco tempo você já vai ser capaz de criar suas próprias ferramentas, páginas e sistemas. Vamos começar essa jornada juntos? Basta ler com calma, praticar e confiar no seu potencial — o conhecimento está ao seu alcance, e estamos aqui para ajudar você a chegar lá.</p>
+</div>
+</section>
+
+<section class="section" id="modulos">
+<h2 class="title">Módulos do Curso</h2>
+<div class="grid">
+<div class="card">
+<h3>📚 Lógica de Programação</h3>
+<p>Aprenda a organizar o raciocínio e resolver problemas de forma estruturada.</p>
+</div>
+<div class="card">
+<h3>🐍 Python</h3>
+<p>Entenda a sintaxe e construa programas funcionais com uma linguagem simples.</p>
+</div>
+<div class="card">
+<h3>🌐 HTML</h3>
+<p>Aprenda a criar a estrutura e o conteúdo de qualquer página da internet.</p>
+</div>
+<div class="card">
+<h3>🎨 CSS</h3>
+<p>Deixe seus projetos com design moderno, responsivo e agradável aos olhos.</p>
+</div>
+<div class="card">
+<h3>🚀 Projeto Final</h3>
+<p>Junte tudo o que aprendeu e crie seu primeiro site completo e funcional.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="videos">
+<h2 class="title">Aulas em Vídeo Complementares</h2>
+<div class="video-grid">
+<div class="video-card">
+<iframe src="https://www.youtube.com/embed/rfscVS0vtbw" allowfullscreen></iframe>
+<h3>Python para Iniciantes</h3>
+<p>Explicação completa e detalhada dos fundamentos da linguagem.</p>
+</div>
+<div class="video-card">
+<iframe src="https://www.youtube.com/embed/Ejkb_YpuHWs" allowfullscreen></iframe>
+<h3>HTML e CSS do Zero</h3>
+<p>Veja na prática como criar e estilizar páginas web passo a passo.</p>
+</div>
+<div class="video-card">
+<iframe src="https://www.youtube.com/embed/iF2MdbrTiBM" allowfullscreen></iframe>
+<h3>Lógica de Programação</h3>
+<p>Entenda o raciocínio necessário para aprender qualquer linguagem.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="beneficios">
+<h2 class="title">Vantagens do Curso</h2>
+<div class="grid">
+<div class="card">✅ Conteúdo feito para quem está começando</div>
+<div class="card">✅ Texto organizado e fácil de ler</div>
+<div class="card">✅ Exemplos práticos para aplicar na hora</div>
+<div class="card">✅ Complemento com vídeos explicativos</div>
+<div class="card">✅ Acesso livre e sem burocracias</div>
+<div class="card">✅ Evolua no seu próprio ritmo</div>
+</div>
+</section>
+
+<footer>
+© 2026 CursoDev - Programação para Iniciantes | Todo conteúdo pensado para você aprender de verdade
+</footer>
+
+</body>
+</html>
